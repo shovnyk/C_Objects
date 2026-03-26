@@ -44,6 +44,14 @@ struct Employee* make_employee(const char *name) {
     return employee;
 }
 
+void make_employee_static(struct Employee* emp, const char *name) {
+    if (emp != NULL) {
+        init(name);
+        emp->introduce = &introduce;
+        emp->work = &work;
+    }
+}
+
 void delete_employee(struct Employee* employee)
 {
     if (employee) {
